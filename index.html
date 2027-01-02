@@ -12,7 +12,7 @@
 /* Dominion 판 색(SNS 발행실 v0.22.2 와 같음): 검은 바탕·금 선·금판 단추·밝은 금 제목 */
 :root{--fg:#ECE6D8;--fg2:#CFC8B8;--muted:#A39C8E;--line:rgba(212,175,90,.22);--gold:#D4AF5A;--gold-hi:#F5E2A8;--warn:#F3D9A4;--warn-bg:rgba(227,165,74,.12);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100dvh;font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased;
+body{word-break:keep-all;min-height:100vh;min-height:100dvh;font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased;
   background:radial-gradient(1100px 650px at 15% -12%,rgba(255,240,210,.05),transparent 62%),radial-gradient(900px 600px at 112% 118%,rgba(212,175,90,.1),transparent 60%),radial-gradient(ellipse at 50% 30%,#1a1610,#070708 70%) fixed #070708;
   padding:max(32px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
 main{max-width:880px;margin:0 auto}
@@ -20,8 +20,6 @@ header{text-align:center;margin:4px 0 28px}
 header img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,90,.25)}
 h1{font-size:26px;font-weight:800;margin:16px 0 6px;color:var(--gold-hi)}
 header p{color:var(--muted);font-size:14.5px;line-height:1.6}
-.key{display:none;margin:0 0 18px;padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.6;color:var(--warn);background:var(--warn-bg);border:1px solid rgba(227,165,74,.4)}
-.nokey .key{display:block}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .card{padding:22px 20px;border-radius:16px;background:rgba(20,18,14,.88);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .card h2{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--gold-hi)}
@@ -30,9 +28,8 @@ header p{color:var(--muted);font-size:14.5px;line-height:1.6}
 .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:9px 18px;border-radius:12px;font-weight:700;font-size:15.5px;text-decoration:none;color:#1a1408;background:linear-gradient(180deg,#F7E6AE 0%,#D6B05B 46%,#A9822F 54%,#E5C77B 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px rgba(212,175,90,.16)}
 .btn:hover{filter:brightness(1.07)}
 .btn small{font-size:11.5px;font-weight:500;opacity:.75}
-.btn.off{pointer-events:none;background:rgba(255,255,255,.07);color:#7A746A;box-shadow:inset 0 0 0 1px var(--line)}
-ol{margin:16px 0 0;padding-left:20px;font-size:13px;line-height:1.75;color:var(--fg2)}
-.note{margin-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+ol{margin:16px 0 0;padding-left:20px;font-size:14px;line-height:1.75;color:var(--fg2)}
+.note{margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted)}.note a{color:var(--gold-hi)}
 footer{margin:24px 0 0;text-align:center;font-size:11.5px;line-height:1.7;color:var(--muted)}
 @media (max-width:560px){h1{font-size:22px}.card{padding:18px 16px}}
 </style>
@@ -42,34 +39,34 @@ footer{margin:24px 0 0;text-align:center;font-size:11.5px;line-height:1.7;color:
 <header>
   <img src="icon-192.png" alt="" width="72" height="72">
   <h1>DOMINION SC</h1>
-  <p>SNS 커뮤니케이션 · 앱 받기 · 휴대폰과 PC에 따로 설치해요</p>
+  <p>사진·영상·카드뉴스·글을 만들어 SNS에 올리는 프로그램이에요.<br>쓸 기기를 골라 설치하세요.</p>
 </header>
-<p class="key">이 기기에서 처음 여는 링크라 휴대폰 단추가 꺼져 있어요. DOMINION SC [앱 받기] 창의 GitHub QR(대표 개인 링크)로 한 번 열면 켜져요.</p>
 <section class="cards">
   <article class="card">
-    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>모바일 앱</h2>
-    <p class="lead">휴대폰 홈 화면에 DOMINION SC 아이콘이 생기고, 앱처럼 따로 열려요.</p>
-    <a class="btn" id="m-pc">모바일 앱 받기<small>Tailscale 켠 휴대폰 · 집 PC에서 받아 옴</small></a>
+    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>휴대폰</h2>
+    <p class="lead">휴대폰 홈 화면에 아이콘이 생기고, 앱처럼 열려요.</p>
+    <a class="btn" href="https://d2dp5ww0goflsr.cloudfront.net/dominion/pc/sns#install">휴대폰에서 열기<small>회사 구글 계정으로 로그인</small></a>
     <ol>
-      <li>휴대폰에서 Tailscale 앱을 켜요 (집 PC와 같은 계정)</li>
-      <li>Chrome 에서 [모바일 앱 받기], 처음이면 회사 계정으로 로그인</li>
-      <li>[이 기기에 설치]. 안 뜨면 Chrome ⋮ → 앱 설치(홈 화면에 추가)</li>
+      <li>[휴대폰에서 열기]를 누르세요.</li>
+      <li>회사 구글 계정으로 로그인하세요.</li>
+      <li>브라우저 메뉴에서 [홈 화면에 추가]를 누르세요. 아이폰은 사파리 공유 버튼 안에 있어요.</li>
     </ol>
-    <p class="note">집 PC가 켜져 있어야 열려요. 아이폰은 Safari 공유 → 홈 화면에 추가.</p>
+    <p class="note">집 컴퓨터가 꺼져 있으면 가상서버가 대신 열어요. 그때는 20초쯤 걸려요.</p>
+    <p class="note" id="ts" hidden>Tailscale을 켠 휴대폰이면 <a id="m-pc">집 컴퓨터에 바로 연결</a>할 수도 있어요.</p>
   </article>
   <article class="card">
-    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>PC 앱</h2>
-    <p class="lead">시작 메뉴·바탕화면에 DOMINION SC 가 생기고, 브라우저와 따로 된 창으로 열려요.</p>
-    <a class="btn" id="pc-home" href="http://localhost:7700/sns#install">PC 앱 받기<small>집 PC · Chrome·Edge</small></a>
+    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>컴퓨터</h2>
+    <p class="lead">바탕화면과 시작 메뉴에 아이콘이 생기고, 따로 된 창으로 열려요.</p>
+    <a class="btn" id="pc-home" href="http://localhost:7700/sns#install">컴퓨터에 설치하기<small>Dominion이 깔린 집 컴퓨터에서</small></a>
     <ol>
-      <li>집 PC Chrome·Edge 에서 [PC 앱 받기]</li>
-      <li>[이 기기에 설치] 또는 주소창 오른쪽 설치 아이콘</li>
-      <li>시작 메뉴·바탕화면의 DOMINION SC 로 열어요</li>
+      <li>크롬이나 엣지에서 [컴퓨터에 설치하기]를 누르세요.</li>
+      <li>열린 창에서 [설치하기]를 누르세요.</li>
+      <li>다음부터는 바탕화면 아이콘으로 여세요.</li>
     </ol>
-    <p class="note">그 PC에서 Dominion 이 켜져 있어야 열려요(로그인하면 자동 시작).</p>
+    <p class="note">다른 컴퓨터에서는 <a href="https://d2dp5ww0goflsr.cloudfront.net/dominion/pc/sns">이 주소</a>로 여세요. 회사 구글 계정으로 로그인하면 똑같이 쓸 수 있어요.</p>
   </article>
 </section>
-<footer>이 페이지는 입구만 있어요. 자료·서버 코드·연결 주소는 여기에 없어요.</footer>
+<footer>여기는 여는 곳만 안내해요. 자료는 들어 있지 않아요.</footer>
 </main>
 <script>
 // 개인 링크(#p=…)의 연결 이름을 이 기기에 기억. 공개 페이지라 주소는 안 적고, 지문(SHA-256)이 맞는 이름만 받음(남이 만든 링크로 엉뚱한 곳에 못 보냄).
@@ -82,9 +79,7 @@ const load = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } 
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);   // 주소창·공유에 이름이 남지 않게
   let p; for (const x of [got.get('p'), load(KEY).p, load('dominion-hub').p]) if (!p && x && crypto.subtle && (await sha(x)) === PIN) p = x;
   try { localStorage.setItem(KEY, JSON.stringify({ p })); } catch {}
-  const a = document.getElementById('m-pc');
-  if (p) a.href = `https://${p}.ts.net:8443/sns#install`; else a.classList.add('off'), a.setAttribute('aria-disabled', 'true');
-  document.body.classList.toggle('nokey', !p);
+  if (p) { document.getElementById('m-pc').href = `https://${p}.ts.net:8443/sns#install`; document.getElementById('ts').hidden = false; }
 })();
 </script>
 </body>
